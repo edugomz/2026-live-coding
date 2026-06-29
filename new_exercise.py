@@ -3,38 +3,10 @@
 
 import os
 import sys
-import json
+import shutil
 
 EXERCISES_DIR = os.path.dirname(os.path.abspath(__file__))
-
-MAIN_TEMPLATE = '''\
-
-
-def solve():
-    pass
-
-
-
-def test():
-    assert solve() == None, "test 1"
-    print("all tests passed")
-
-
-if __name__ == "__main__":
-    test()
-'''
-
-EXCALIDRAW_TEMPLATE = {
-    "type": "excalidraw",
-    "version": 2,
-    "source": "https://excalidraw.com",
-    "elements": [],
-    "appState": {
-        "gridSize": None,
-        "viewBackgroundColor": "#ffffff"
-    },
-    "files": {}
-}
+TEMPLATES_DIR = os.path.join(EXERCISES_DIR, "templates")
 
 
 def main():
@@ -52,11 +24,8 @@ def main():
 
     os.makedirs(dirpath)
 
-    with open(os.path.join(dirpath, "main.py"), "w") as f:
-        f.write(MAIN_TEMPLATE)
-
-    with open(os.path.join(dirpath, "problem.excalidraw"), "w") as f:
-        json.dump(EXCALIDRAW_TEMPLATE, f, indent=2)
+    for filename in os.listdir(TEMPLATES_DIR):
+        shutil.copy(os.path.join(TEMPLATES_DIR, filename), dirpath)
 
     print(f"Created {dirname}/ → {dirpath}")
 
